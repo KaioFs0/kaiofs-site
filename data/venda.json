@@ -1796,7 +1796,7 @@
       "Bicicletário",
       "Aceita FGTS (conforme regras vigentes)"
     ],
-    "ativo": false,
+    "ativo": true,
     "destaque": false,
     "negocio": "Disponível",
     "fotos": [
