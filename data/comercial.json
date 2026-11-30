@@ -24,7 +24,9 @@
     ],
     "ativo": false,
     "negocio": "Disponível",
-    "fotos": [],
+    "fotos": [
+      "/imagens/imoveis/ponto-comercial-na-vila-olimpia-815-m-e-9-vagas-mx3xew9k-1.jpg"
+    ],
     "video": "",
     "codigo": "KC-001"
   }
