@@ -3370,7 +3370,7 @@
       "Portaria 24 horas",
       "A 8 min da Estação Barra Funda"
     ],
-    "ativo": false,
+    "ativo": true,
     "destaque": false,
     "negocio": "Disponível",
     "fotos": [
