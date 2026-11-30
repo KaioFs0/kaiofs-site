@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "titulo": "Ponto comercial na Vila Olímpia | 815 m² e 9 vagas",
+    "finalidade": "Venda",
+    "tipo": "Loja",
+    "preco": "R$ 11.618.843,25",
+    "condominio": "",
+    "iptu": "",
+    "endereco": "",
+    "bairro": "Vila Olímpia",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "area": "815,46",
+    "pe_direito": "",
+    "banheiros": null,
+    "vagas": 9,
+    "descricao": "Oportunidade para marca ou franquia na Vila Olímpia, Zona Sul de São Paulo, uma das regiões de maior valorização e visibilidade corporativa da cidade.\n\nO imóvel tem 815,46 m² de área e 9 vagas de garagem, com amplitude para diversos tipos de atividade, de operações corporativas a flagships de marcas e franquias.\n\nA combinação de localização, metragem e infraestrutura faz deste imóvel uma opção sólida para consolidar patrimônio e buscar valorização no médio e longo prazo.\n\nValor de venda: R$ 11.618.843,25. Consulte as condições de pagamento.",
+    "diferenciais": [
+      "815,46 m² de área",
+      "9 vagas de garagem",
+      "Vila Olímpia, Zona Sul de São Paulo",
+      "Ideal para marca, franquia ou operação corporativa",
+      "Disponível para venda"
+    ],
+    "ativo": false,
+    "negocio": "Disponível",
+    "fotos": [],
+    "video": "",
+    "codigo": "KC-001"
+  }
+]
