@@ -76,6 +76,8 @@
     let list = (await Promise.all(fins.map(load))).flat();
     list = [...list.filter(i => !fechado(i)), ...list.filter(fechado)]; // disponíveis primeiro, vendidos/alugados no fim
     if ('destaque' in box.dataset) list = list.filter(i => i.destaque && !fechado(i));
+    // páginas de bairro: <div data-imoveis="venda" data-bairro="Cambuci">
+    if (box.dataset.bairro) { const b = slug(box.dataset.bairro); list = list.filter(i => slug(i.bairro).includes(b)); }
     if (box.dataset.limit) list = list.slice(0, +box.dataset.limit);
     if (!list.length) {
       const hideSel = box.dataset.hideEmpty;
