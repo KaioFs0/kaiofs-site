@@ -88,3 +88,35 @@ if ($('finForm')) {
 }
 
 $('ano').textContent = new Date().getFullYear();
+
+// Google Analytics (GA4) e medição de contatos para o Google Ads
+// ID de medição da propriedade kaiofs.com.br no Google Analytics
+const GA_ID = 'G-F7NJF1KW76';
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  const ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(ga);
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+}
+
+// Registra como lead (generate_lead) cada clique em WhatsApp, telefone ou e-mail.
+// Funciona também nos botões criados depois pelo imoveis.js.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  let canal = null;
+  if (/wa\.me|whatsapp\.com/i.test(href)) canal = 'whatsapp';
+  else if (/^tel:/i.test(href)) canal = 'telefone';
+  else if (/^mailto:/i.test(href)) canal = 'email';
+  if (!canal) return;
+  gtag('event', 'generate_lead', {
+    method: canal,
+    link_text: (a.textContent || '').trim().slice(0, 100),
+    page_path: location.pathname
+  });
+});
