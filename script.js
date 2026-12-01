@@ -114,9 +114,18 @@ document.addEventListener('click', e => {
   else if (/^tel:/i.test(href)) canal = 'telefone';
   else if (/^mailto:/i.test(href)) canal = 'email';
   if (!canal) return;
+  // Na página de confirmação o lead já foi contado
+  if (location.pathname === '/obrigado.html') return;
   gtag('event', 'generate_lead', {
     method: canal,
     link_text: (a.textContent || '').trim().slice(0, 100),
     page_path: location.pathname
   });
+  // WhatsApp passa pela página obrigado.html, que o Google Ads usa para contar o contato
+  if (canal === 'whatsapp' && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+    e.preventDefault();
+    const destino = '/obrigado.html?wa=' + encodeURIComponent(a.href);
+    if (a.target === '_blank') window.open(destino, '_blank', 'noopener');
+    else location.href = destino;
+  }
 });
