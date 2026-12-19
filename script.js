@@ -92,6 +92,11 @@ $('ano').textContent = new Date().getFullYear();
 // Google Analytics (GA4) e medição de contatos
 // ID de medição da propriedade kaiofs.com.br no Google Analytics
 const GA_ID = 'G-F7NJF1KW76';
+// Google Ads: preencha quando a conta tiver a conversão de lead criada
+// (Google Ads > Metas > Conversões > a conversão > Configurar tag > "Usar Google tag").
+// Ex.: ADS_ID = 'AW-123456789'; ADS_LEAD_LABEL = 'AbCdEfGhIjK'. Vazio = Google Ads desligado.
+const ADS_ID = '';
+const ADS_LEAD_LABEL = '';
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
@@ -101,6 +106,7 @@ if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
   document.head.appendChild(ga);
   gtag('js', new Date());
   gtag('config', GA_ID);
+  if (ADS_ID) gtag('config', ADS_ID);
 }
 
 // Registra como lead (generate_lead) cada clique em WhatsApp, telefone ou e-mail.
@@ -117,6 +123,9 @@ document.addEventListener('click', e => {
   gtag('event', 'generate_lead', {
     method: canal,
     link_text: (a.textContent || '').trim().slice(0, 100),
-    page_path: location.pathname
+    page_path: location.pathname,
+    page_title: document.title
   });
+  // conversão no Google Ads (só quando ADS_ID e ADS_LEAD_LABEL estiverem preenchidos)
+  if (ADS_ID && ADS_LEAD_LABEL) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LEAD_LABEL });
 });

@@ -15,6 +15,7 @@ const EMP = [
     nome: 'Estilo Lapa',
     pasta: 'imagens/lancamentos/lapa/',
     selo: 'Lançamento',
+    seo: 'Apartamentos de 1 e 2 dorms. na Lapa',
     resumo: 'Apartamentos de 1 e 2 dormitórios na Lapa, com opção de suíte, varanda grill* e mais de 15 itens de lazer, ao lado da estação Domingos de Moraes da CPTM.',
     chamada: 'Mais mobilidade, <span>mais tempo para viver.</span>',
     bairro: 'Vila Anastácio · Lapa · São Paulo/SP',
@@ -88,6 +89,7 @@ const EMP = [
     nome: 'Pátio Central Galeria',
     pasta: 'imagens/lancamentos/galeria/',
     selo: 'Bairro planejado',
+    seo: 'Apartamentos de 2 dorms. no Cambuci',
     resumo: 'Apartamentos de 2 dormitórios com varanda, opção de suíte e vaga, dentro do Pátio Central, o bairro planejado do Cambuci, perto do metrô e da região central de São Paulo.',
     chamada: 'No coração de São Paulo, <span>com arte, lazer e praticidade.</span>',
     bairro: 'Cambuci · São Paulo/SP',
@@ -233,12 +235,12 @@ function pagina(e) {
     address: { '@type': 'PostalAddress', streetAddress: e.endereco.split(' · ')[0], addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
   };
   return head({
-    title: `${e.nome} | ${e.bairro.split(' · ')[0]} · Kaio Corretor`,
+    title: `${e.nome} | ${e.seo} | Kaio Corretor`,
     desc: e.resumo, url: e.slug + '.html', img: e.pasta + 'fachada.jpg', imgAlt: `Fachada do ${e.nome}`,
     extra: `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
   }) + `<main>
 <section class="emp-hero">
-  <img class="emp-hero__bg" src="${e.pasta}fachada.jpg" alt="" onerror="this.remove()">
+  <img class="emp-hero__bg" src="${e.pasta}fachada.jpg" alt="" fetchpriority="high" onerror="this.remove()">
   <div class="wrap emp-hero__in">
     <p class="crumb"><a href="index.html">Início</a> / <a href="lancamentos.html">Lançamentos</a> / ${esc(e.nome)}</p>
     <div class="emp-hero__tags"><span class="emp-tag emp-tag--gold">${esc(e.selo)}</span>${e.selos.map(s => `<span class="emp-tag">${esc(s)}</span>`).join('')}</div>
