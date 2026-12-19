@@ -50,3 +50,13 @@ Depois de salvar, o site público se atualiza em cerca de 1 minuto.
 - `imagens/imoveis/`: fotos
 
 O arquivo `.pages.yml` mantém o Pages CMS (app.pagescms.org) como alternativa, caso queira editar por lá.
+
+## Lançamentos (Estilo Lapa e Pátio Central Galeria)
+
+As páginas `lancamentos.html`, `estilo-lapa.html` e `patio-central-galeria.html` (e o bloco "Lançamentos" da página inicial) são geradas pelo arquivo `tools/gerar-lancamentos.js`.
+
+- **Textos, ficha técnica, plantas, lazer, FAQ:** edite os dados no início de `tools/gerar-lancamentos.js` e rode `node tools/gerar-lancamentos.js` na pasta do site.
+- **Fotos:** coloque os arquivos `.jpg` nas pastas `imagens/lancamentos/lapa/` e `imagens/lancamentos/galeria/` com os nomes abaixo. Foto que não existir simplesmente não aparece.
+  - Lapa: fachada, piscina, churrasqueira, festas, academia, pilates, quadra, playground, brinquedoteca, jogos, pet-place, pet-care, minimercado, decorado-sala, implantacao, planta-1d-25, planta-2d-33, planta-2d-37p, planta-2d-37, planta-2d-40, planta-2d-43
+  - Galeria: fachada, portaria, piscina, beach-tennis, churrasqueira, gourmet, festas, fitness, coworking, hall-lounge, brinquedoteca, jogos, playground, pet-place, redario, praca, living, planta-meio-01, planta-meio-02, planta-meio-03, planta-ponta-01, planta-ponta-02
+- Prefira imagens com até 1600 px de largura (cerca de 200 a 400 KB cada).
