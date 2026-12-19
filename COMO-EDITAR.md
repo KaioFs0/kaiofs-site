@@ -60,3 +60,7 @@ As páginas `lancamentos.html`, `estilo-lapa.html` e `patio-central-galeria.html
   - Lapa: fachada, piscina, churrasqueira, festas, academia, pilates, quadra, playground, brinquedoteca, jogos, pet-place, pet-care, minimercado, decorado-sala, implantacao, planta-1d-25, planta-2d-33, planta-2d-37p, planta-2d-37, planta-2d-40, planta-2d-43
   - Galeria: fachada, portaria, piscina, beach-tennis, churrasqueira, gourmet, festas, fitness, coworking, hall-lounge, brinquedoteca, jogos, playground, pet-place, redario, praca, living, planta-meio-01, planta-meio-02, planta-meio-03, planta-ponta-01, planta-ponta-02
 - Prefira imagens com até 1600 px de largura (cerca de 200 a 400 KB cada).
+
+## Sitemap (mapa do site para o Google)
+
+O `sitemap.xml` é atualizado sozinho pelo GitHub (Actions › "Atualizar sitemap") sempre que um imóvel é cadastrado, alterado ou removido pelo painel, ou quando uma página `.html` muda. Ele lista todas as páginas públicas e cada imóvel ativo. Para gerar manualmente: `node tools/gerar-sitemap.js`.

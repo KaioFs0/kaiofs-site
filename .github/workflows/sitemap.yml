@@ -1,0 +1,47 @@
+# Atualiza o sitemap.xml sozinho sempre que um imóvel é cadastrado,
+# alterado ou removido pelo painel (arquivos em data/), ou quando uma página muda.
+name: Atualizar sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - '*.html'
+      - 'tools/gerar-sitemap.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo: a data de cada página vem do git
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gerar sitemap
+        run: node tools/gerar-sitemap.js
+
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "Sitemap já está atualizado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git commit -m "Atualiza sitemap (automático)"
+          git pull --rebase origin main
+          git push origin HEAD:main
